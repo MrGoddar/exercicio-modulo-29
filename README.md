@@ -1,0 +1,1 @@
+O projeto foi totalmente estruturado utilizando WebdriverIO e Page Objects. Entretanto, a execução automatizada via terminal foi impossibilitada por restrições de infraestrutura da ferramenta Sauce Labs (Erro: 0 public device concurrency), que impede o uso de Real Devices via script em contas Trial. A integridade dos seletores foi validada via Appium Inspector.
