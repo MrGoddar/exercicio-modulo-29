@@ -1,29 +1,47 @@
 import 'dotenv/config'
+import SauceService from '@wdio/sauce-service'
 
 export const config = {
     user: process.env.SAUCE_USERNAME,
     key: process.env.SAUCE_ACCESS_KEY,
     region: 'us',
-    services: ['sauce'],
-    specs: ['./test/specs/**/*.js'],
+
+    // Definição das Specs 
+    specs: [
+        './test/specs/**/*.js'
+    ],
+    
     maxInstances: 1,
+
+    // Configuração do Aparelho (Simulador para evitar erro de concorrência real)
     capabilities: [{
         platformName: 'iOS',
+        'appium:deviceName': 'iPhone Simulator',
+        'appium:platformVersion': '16.2', 
         'appium:automationName': 'XCUITest',
-        'appium:deviceName': 'iPhone.*',
-        'appium:app': 'storage:filename=LojaEBAC.ipa',
+        'appium:app': 'storage:filename=LojaEBAC.ipa', 
         'sauce:options': {
-            appiumVersion: 'latest',
-            build: 'ebac-ios-m29',
-            name: 'Fluxo de Compra - Entrega Final'
+            build: 'ebac-m30-ci-fix',
+            name: 'Teste de Fluxo de Compra - Ajustado'
         }
     }],
+
+    // Configuração do Serviço conforme feedback
+    services: [
+        [SauceService, {}]
+    ],
+
+    // Parâmetros de Log e Timeouts
     logLevel: 'error',
     waitforTimeout: 30000,
+    connectionRetryTimeout: 120000,
+    connectionRetryCount: 3,
+
     framework: 'mocha',
     reporters: ['spec'],
+
     mochaOpts: {
         ui: 'bdd',
-        timeout: 150000
+        timeout: 150000 
     }
 }
